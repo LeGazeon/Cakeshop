@@ -1,0 +1,21 @@
+# Maven build output and any project-local repository
+target/
+.m2/
+
+# IDE settings contain machine-specific paths and local state
+.idea/
+.vscode/
+*.iml
+
+# Local environment files and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Redundant source archive
+/CakeShopNew.zip
+
+# Operating system files
+Thumbs.db
+.DS_Store

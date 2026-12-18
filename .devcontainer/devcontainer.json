@@ -1,0 +1,44 @@
+{
+  "name": "CakeShop (default image, Java 8, MySQL 8)",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "8",
+      "jdkDistro": "tem",
+      "installMaven": true,
+      "mavenVersion": "3.8.6"
+    },
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "installDockerBuildx": false,
+      "dockerDashComposeVersion": "none",
+      "installDockerComposeSwitch": false
+    }
+  },
+  "customizations": {
+    "codespaces": {
+      "disableAutomaticConfiguration": true
+    },
+    "vscode": {
+      "settings": {
+        "java.configuration.updateBuildConfiguration": "automatic"
+      }
+    }
+  },
+  "remoteEnv": {
+    "LOCAL_WORKSPACE_FOLDER": "${localWorkspaceFolder}",
+    "DB_URL": "jdbc:mysql://cakeshop-mysql:3306/cookieshop?serverTimezone=UTC&useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true",
+    "DB_USER": "cakeshop",
+    "DB_PASSWORD": "cakeshop_dev"
+  },
+  "forwardPorts": [
+    8080
+  ],
+  "portsAttributes": {
+    "8080": {
+      "label": "CakeShop / Tomcat",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/start-mysql.sh",
+  "postStartCommand": "bash .devcontainer/start-mysql.sh"
+}
